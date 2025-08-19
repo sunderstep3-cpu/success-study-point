@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Aimbell — Research, Journals, Books, Conferences & Awards</title>
+  <meta name="description" content="Aimbell is a modern academic platform for journals, books, conferences, and awards. Submit your manuscript, discover conferences, and access trusted resources." />
+  <link rel="canonical" href="https://example.com/" />
+  <meta name="author" content="Aimbell" />
+  <meta name="theme-color" content="#0f172a" />
+  <!-- Open Graph -->
+  <meta property="og:title" content="Aimbell — Research, Journals, Books, Conferences & Awards" />
+  <meta property="og:description" content="Submit research, explore journals, find conferences & awards. Built for scholars and institutions." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://example.com/" />
+  <meta property="og:image" content="https://dummyimage.com/1200x630/0f172a/ffffff&text=Aimbell" />
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Aimbell — Research, Journals, Books, Conferences & Awards" />
+  <meta name="twitter:description" content="Submit research, explore journals, find conferences & awards." />
+  <meta name="twitter:image" content="https://dummyimage.com/1200x630/0f172a/ffffff&text=Aimbell" />
+
+  <!-- Icons / PWA -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Crect width='256' height='256' rx='56' fill='%230f172a'/%3E%3Cpath d='M72 64h112v24H72zM72 104h112v88H72z' fill='%23fff'/%3E%3C/svg%3E" />
+  <link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22Aimbell%22%2C%22short_name%22%3A%22Aimbell%22%2C%22start_url%22%3A%22.%2F%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23ffffff%22%2C%22theme_color%22%3A%22%230f172a%22%2C%22icons%22%3A%5B%5D%7D" />
+
+  <!-- Tailwind -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    // Tailwind dark mode via class strategy
+    tailwind.config = { darkMode: 'class' };
+  </script>
+  <style>
+    .focus-ring:focus { outline: 2px solid rgb(99 102 241); outline-offset: 2px; }
+  </style>
+
+  <!-- Structured Data (Organization + Website) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "Aimbell",
+    "url": "https://example.com/",
+    "logo": "https://dummyimage.com/600x600/0f172a/ffffff.png&text=A",
+    "sameAs": [
+      "https://scholar.google.com/",
+      "https://www.linkedin.com/",
+      "https://x.com/"
+    ]
+  }
+  </script>
+</head>
+<body class="bg-white text-slate-900 dark:bg-slate-950 dark:text-slate-100">
+  <!-- Skip link for accessibility -->
+  <a href="#main" class="sr-only focus:not-sr-only focus-ring absolute left-2 top-2 z-50 bg-white dark:bg-slate-800 text-slate-900 dark:text-white px-3 py-2 rounded-md shadow">Skip to content</a>
+
+  <!-- Top Notice / Cookie Consent -->
+  <div id="cookie" class="hidden fixed inset-x-0 bottom-0 z-50 p-3">
+    <div class="max-w-7xl mx-auto rounded-xl bg-slate-900 text-white p-4 flex flex-col sm:flex-row items-center gap-3 shadow-lg">
+      <p class="text-sm">We use cookies for basic analytics and to improve your experience. By using this site, you agree to our <a href="#privacy" class="underline">Privacy Policy</a>.</p>
+      <div class="ms-auto flex gap-2">
+        <button id="cookie-accept" class="px-3 py-2 rounded-lg bg-white text-slate-900 text-sm">Accept</button>
+        <button id="cookie-decline" class="px-3 py-2 rounded-lg border border-white/30 text-sm">Decline</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="sticky top-0 z-40 backdrop-blur supports-[backdrop-filter]:bg-white/70 dark:supports-[backdrop-filter]:bg-slate-900/70 bg-white/90 dark:bg-slate-900/90 border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-3 font-extrabold text-lg tracking-tight">
+        <span class="w-8 h-8 rounded-xl grid place-items-center bg-gradient-to-tr from-indigo-500 to-sky-400 text-white">A</span>
+        <span>Aimbell</span>
+      </a>
+      <nav class="hidden md:flex items-center gap-6 text-sm">
+        <a href="#journals" class="hover:text-indigo-600">Journals</a>
+        <a href="#books" class="hover:text-indigo-600">Books</a>
+        <a href="#conferences" class="hover:text-indigo-600">Conferences</a>
+        <a href="#awards" class="hover:text-indigo-600">Awards</a>
+        <a href="#pricing" class="hover:text-indigo-600">Pricing</a>
+        <a href="#blog" class="hover:text-indigo-600">Blog</a>
+        <a href="#faq" class="hover:text-indigo-600">FAQ</a>
+        <a href="#contact" class="hover:text-indigo-600">Contact</a>
+        <a href="#submit" class="inline-flex items-center gap-2 rounded-2xl px-4 py-2 bg-indigo-600 text-white shadow hover:shadow-md">Submit</a>
+        <button id="darkToggle" class="ms-2 px-3 py-2 text-xs rounded-lg border">Toggle Dark</button>
+      </nav>
+      <button id="menuBtn" class="md:hidden p-2 rounded-lg border" aria-label="Open Menu">☰</button>
+    </div>
+    <div id="mobileMenu" class="hidden md:hidden border-t bg-white dark:bg-slate-900">
+      <div class="max-w-7xl mx-auto px-4 py-3 grid gap-2 text-sm">
+        <a href="#journals">Journals</a>
+        <a href="#books">Books</a>
+        <a href="#conferences">Conferences</a>
+        <a href="#awards">Awards</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#blog">Blog</a>
+        <a href="#faq">FAQ</a>
+        <a href="#contact">Contact</a>
+        <a href="#submit" class="inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2 bg-indigo-600 text-white">Submit</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section id="home" class="relative overflow-hidden">
+    <div aria-hidden class="absolute inset-0 -z-10 opacity-30">
+      <div class="absolute -top-24 -right-24 h-72 w-72 bg-indigo-500/30 blur-3xl rounded-full"></div>
+      <div class="absolute -bottom-24 -left-24 h-72 w-72 bg-sky-400/30 blur-3xl rounded-full"></div>
+    </div>
+    <div class="max-w-7xl mx-auto px-4 py-16 grid md:grid-cols-2 gap-10 items-center">
+      <div>
+        <h1 class="text-4xl md:text-5xl font-extrabold tracking-tight">Publish. Present. <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 to-sky-500">Progress.</span></h1>
+        <p class="mt-4 text-slate-600 dark:text-slate-300 text-lg">A future‑proof academic platform for journals, books, conferences, and awards—built to amplify your research impact.</p>
+        <div class="mt-6 flex flex-wrap gap-3">
+          <a href="#submit" class="rounded-2xl px-5 py-3 bg-indigo-600 text-white shadow hover:shadow-lg">Submit Your Work</a>
+          <a href="#journals" class="rounded-2xl px-5 py-3 border">Explore Journals</a>
+        </div>
+        <div class="mt-8 grid grid-cols-2 sm:grid-cols-4 gap-4 text-sm">
+          <div class="rounded-2xl border p-4 bg-white/70 dark:bg-slate-900/50 backdrop-blur">
+            <div class="text-2xl font-extrabold">100%</div>
+            <div class="text-slate-500 dark:text-slate-400">Trusted Journals</div>
+          </div>
+          <div class="rounded-2xl border p-4 bg-white/70 dark:bg-slate-900/50 backdrop-blur">
+            <div class="text-2xl font-extrabold">2,000+</div>
+            <div class="text-slate-500 dark:text-slate-400">Researchers</div>
+          </div>
+          <div class="rounded-2xl border p-4 bg-white/70 dark:bg-slate-900/50 backdrop-blur">
+            <div class="text-2xl font-extrabold">500+</div>
+            <div class="text-slate-500 dark:text-slate-400">Books</div>
+          </div>
+          <div class="rounded-2xl border p-4 bg-white/70 dark:bg-slate-900/50 backdrop-blur">
+            <div class="text-2xl font-extrabold">2.2M</div>
+            <div class="text-slate-500 dark:text-slate-400">Audience</div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="relative aspect-[4/3] rounded-3xl border overflow-hidden shadow-lg bg-gradient-to-tr from-indigo-100 to-sky-100 dark:from-slate-800 dark:to-slate-900 grid place-items-center">
+          <div class="text-center p-8">
+            <div class="mx-auto w-20 h-20 rounded-2xl bg-white dark:bg-slate-800 grid place-items-center shadow">
+              <span class="text-3xl" aria-hidden>📚</span>
+            </div>
+            <p class="mt-4 font-semibold">Rigorous Peer Review</p>
+            <p class="text-sm text-slate-600 dark:text-slate-400">Ethical, transparent, and timely workflows</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Trust Links (20+ authoritative resources) -->
+  <section class="py-12 border-y bg-slate-50 dark:bg-slate-900/40" id="resources">
+    <div class="max-w-7xl mx-auto px-4">
+      <h2 class="text-2xl font-bold">Trusted Resources</h2>
+      <p class="text-sm text-slate-600 dark:text-slate-400">Hand‑picked external sites for authors, editors, and organizers.</p>
+      <div class="mt-6 grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 text-sm">
+        <a class="link" target="_blank" rel="noopener" href="https://www.springer.com/">Springer</a>
+        <a class="link" target="_blank" rel="noopener" href="https://www.elsevier.com/">Elsevier</a>
+        <a class="link" target="_blank" rel="noopener" href="https://www.wiley.com/">Wiley</a>
+        <a class="link" target="_blank" rel="noopener" href="https://www.taylorandfrancis.com/">Taylor & Francis</a>
+        <a class="link" target="_blank" rel="noopener" href="https://academic.oup.com/">Oxford University Press</a>
+        <a class="link" target="_blank" rel="noopener" href="https://www.cambridge.org/">Cambridge University Press</a>
+        <a class="link" target="_blank" rel="noopener" href="https://ieeexplore.ieee.org/">IEEE Xplore</a>
+        <a class="link" target="_blank" rel="noopener" href="https://dl.acm.org/">ACM Digital Library</a>
+        <a class="link" target="_blank" rel="noopener" href="https://www.nature.com/">Nature</a>
+        <a class="link" target="_blank" rel="noopener" href="https://www.science.org/">Science (AAAS)</a>
+        <a class="link" target="_blank" rel="noopener" href="https://scholar.google.com/">Google Scholar</a>
+        <a class="link" target="_blank" rel="noopener" href="https://www.scopus.com/">Scopus</a>
+        <a class="link" target="_blank" rel="noopener" href="https://www.webofscience.com/">Web of Science</a>
+        <a class="link" target="_blank" rel="noopener" href="https://doaj.org/">DOAJ</a>
+        <a class="link" target="_blank" rel="noopener" href="https://orcid.org/">ORCID</a>
+        <a class="link" target="_blank" rel="noopener" href="https://clarivate.com/">Clarivate</a>
+        <a class="link" target="_blank" rel="noopener" href="https://www.crossref.org/">Crossref</a>
+        <a class="link" target="_blank" rel="noopener" href="https://arxiv.org/">arXiv</a>
+        <a class="link" target="_blank" rel="noopener" href="https://zenodo.org/">Zenodo</a>
+        <a class="link" target="_blank" rel="noopener" href="https://osf.io/">Open Science Framework</a>
+        <a class="link" target="_blank" rel="noopener" href="https://plos.org/">PLOS</a>
+        <a class="link" target="_blank" rel="noopener" href="https://researcherid.com/">ResearcherID</a>
+        <a class="link" target="_blank" rel="noopener" href="https://grantnav.threesixtygiving.org/">GrantNav</a>
+        <a class="link" target="_blank" rel="noopener" href="https://www.altmetric.com/">Altmetric</a>
+      </div>
+      <style>.link{display:block;padding:.75rem 1rem;border:1px solid rgb(226 232 240);border-radius:.75rem;background:white;color:#0f172a}.dark .link{background:#0b1220;border-color:#1e293b}</style>
+    </div>
+  </section>
+
+  <!-- What We Offer -->
+  <section id="services" class="py-16">
+    <div class="max-w-7xl mx-auto px-4">
+      <h2 class="text-3xl font-extrabold tracking-tight">What We Offer</h2>
+      <p class="mt-2 text-slate-600 dark:text-slate-300">End‑to‑end support for scholarly communication.</p>
+      <div class="mt-8 grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <a href="https://doaj.org/" target="_blank" rel="noopener" class="rounded-3xl border p-6 bg-white dark:bg-slate-900 hover:shadow-lg transition">
+          <div class="text-indigo-600 text-3xl">📰</div>
+          <h3 class="font-semibold mt-3">Journal Publication</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-400">Peer review, editorial workflows, indexing‑ready.</p>
+        </a>
+        <a href="https://isbninternational.org/" target="_blank" rel="noopener" class="rounded-3xl border p-6 bg-white dark:bg-slate-900 hover:shadow-lg transition">
+          <div class="text-indigo-600 text-3xl">📘</div>
+          <h3 class="font-semibold mt-3">Book Publishing</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-400">Editing, design, ISBN & distribution.</p>
+        </a>
+        <a href="https://www.ieee.org/conferences/index.html" target="_blank" rel="noopener" class="rounded-3xl border p-6 bg-white dark:bg-slate-900 hover:shadow-lg transition">
+          <div class="text-indigo-600 text-3xl">📅</div>
+          <h3 class="font-semibold mt-3">Conferences</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-400">Submissions, review, schedules & certificates.</p>
+        </a>
+        <a href="https://orcid.org/" target="_blank" rel="noopener" class="rounded-3xl border p-6 bg-white dark:bg-slate-900 hover:shadow-lg transition">
+          <div class="text-indigo-600 text-3xl">🏅</div>
+          <h3 class="font-semibold mt-3">Awards</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-400">Transparent criteria & verifiable badges.</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Journals showcase -->
+  <section id="journals" class="py-16 bg-slate-50 dark:bg-slate-900/40">
+    <div class="max-w-7xl mx-auto px-4">
+      <div class="flex items-end justify-between gap-4">
+        <div>
+          <h2 class="text-3xl font-extrabold tracking-tight">Our Journals</h2>
+          <p class="mt-2 text-slate-600 dark:text-slate-400">Quarterly, peer‑reviewed, English‑only.</p>
+        </div>
+        <a href="https://www.crossref.org/" target="_blank" rel="noopener" class="hidden sm:inline-flex items-center gap-2 rounded-2xl px-4 py-2 border text-sm">Aims & Policies ↗</a>
+      </div>
+      <div class="mt-8 grid md:grid-cols-2 xl:grid-cols-3 gap-5">
+        <a href="https://ieeexplore.ieee.org/" target="_blank" rel="noopener" class="group rounded-3xl border bg-white dark:bg-slate-900 overflow-hidden hover:shadow-lg transition">
+          <div class="h-28 bg-gradient-to-r from-indigo-500/10 to-sky-400/10"></div>
+          <div class="p-6">
+            <div class="text-xs font-semibold tracking-widest text-indigo-600">JGMP</div>
+            <h3 class="mt-1 font-semibold text-lg group-hover:text-indigo-700">Journal of Global Management Perspectives</h3>
+            <p class="mt-2 text-sm text-slate-600 dark:text-slate-400">Strategy, leadership, and operations.</p>
+          </div>
+        </a>
+        <a href="https://dl.acm.org/" target="_blank" rel="noopener" class="group rounded-3xl border bg-white dark:bg-slate-900 overflow-hidden hover:shadow-lg transition">
+          <div class="h-28 bg-gradient-to-r from-indigo-500/10 to-sky-400/10"></div>
+          <div class="p-6">
+            <div class="text-xs font-semibold tracking-widest text-indigo-600">IJTE</div>
+            <h3 class="mt-1 font-semibold text-lg group-hover:text-indigo-700">International Journal of Technoinformatics Engineering</h3>
+            <p class="mt-2 text-sm text-slate-600 dark:text-slate-400">AI, data systems, IoT, software.</p>
+          </div>
+        </a>
+        <a href="https://www.science.org/" target="_blank" rel="noopener" class="group rounded-3xl border bg-white dark:bg-slate-900 overflow-hidden hover:shadow-lg transition">
+          <div class="h-28 bg-gradient-to-r from-indigo-500/10 to-sky-400/10"></div>
+          <div class="p-6">
+            <div class="text-xs font-semibold tracking-widest text-indigo-600">IJMD</div>
+            <h3 class="mt-1 font-semibold text-lg group-hover:text-indigo-700">International Journal of MediDiversity</h3>
+            <p class="mt-2 text-sm text-slate-600 dark:text-slate-400">Healthcare systems & public health.</p>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <section id="pricing" class="py-16">
+    <div class="max-w-7xl mx-auto px-4">
+      <h2 class="text-3xl font-extrabold tracking-tight">Transparent Pricing</h2>
+      <p class="mt-2 text-slate-600 dark:text-slate-400">Simple plans for authors, editors & organizers.</p>
+      <div class="mt-8 grid md:grid-cols-3 gap-6">
+        <div class="rounded-3xl border p-6">
+          <h3 class="font-semibold">Starter</h3>
+          <div class="text-3xl font-extrabold mt-2">₹0</div>
+          <ul class="mt-4 text-sm space-y-2 text-slate-600 dark:text-slate-400">
+            <li>Basic submission</li><li>Email support</li><li>Public resources</li>
+          </ul>
+          <a href="#submit" class="mt-4 inline-block rounded-xl px-4 py-2 border">Get Started</a>
+        </div>
+        <div class="rounded-3xl border p-6 ring-2 ring-indigo-600">
+          <h3 class="font-semibold">Professional</h3>
+          <div class="text-3xl font-extrabold mt-2">₹4,999</div>
+          <ul class="mt-4 text-sm space-y-2 text-slate-600 dark:text-slate-400">
+            <li>Priority review</li><li>Indexing guidance</li><li>DOI setup support</li>
+          </ul>
+          <a href="#submit" class="mt-4 inline-block rounded-xl px-4 py-2 bg-indigo-600 text-white">Choose Plan</a>
+        </div>
+        <div class="rounded-3xl border p-6">
+          <h3 class="font-semibold">Enterprise</h3>
+          <div class="text-3xl font-extrabold mt-2">Custom</div>
+          <ul class="mt-4 text-sm space-y-2 text-slate-600 dark:text-slate-400">
+            <li>Conference workflows</li><li>Bulk submissions</li><li>Dedicated SLA</li>
+          </ul>
+          <a href="#contact" class="mt-4 inline-block rounded-xl px-4 py-2 border">Talk to Us</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section id="testimonials" class="py-16 bg-slate-50 dark:bg-slate-900/40">
+    <div class="max-w-7xl mx-auto px-4">
+      <h2 class="text-3xl font-extrabold tracking-tight">What Authors Say</h2>
+      <div class="mt-8 grid md:grid-cols-3 gap-6">
+        <figure class="rounded-3xl border p-6 bg-white dark:bg-slate-900"><blockquote class="text-sm">“Smooth submission and quick, fair decisions.”</blockquote><figcaption class="mt-3 text-xs text-slate-500">— Dr. A. Sharma</figcaption></figure>
+        <figure class="rounded-3xl border p-6 bg-white dark:bg-slate-900"><blockquote class="text-sm">“Great editorial support and visibility.”</blockquote><figcaption class="mt-3 text-xs text-slate-500">— Prof. K. Iyer</figcaption></figure>
+        <figure class="rounded-3xl border p-6 bg-white dark:bg-slate-900"><blockquote class="text-sm">“Conference tools saved us weeks.”</blockquote><figcaption class="mt-3 text-xs text-slate-500">— Conf. Chair, CS</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- Blog teasers (external) -->
+  <section id="blog" class="py-16">
+    <div class="max-w-7xl mx-auto px-4">
+      <h2 class="text-3xl font-extrabold tracking-tight">Learn & Grow</h2>
+      <div class="mt-8 grid md:grid-cols-3 gap-6 text-sm">
+        <a class="rounded-3xl border p-6 hover:shadow-lg bg-white dark:bg-slate-900" href="https://www.nature.com/nature/for-authors/initial-submission" target="_blank" rel="noopener">How to prepare a manuscript (Nature) ↗</a>
+        <a class="rounded-3xl border p-6 hover:shadow-lg bg-white dark:bg-slate-900" href="https://www.ieee.org/publications/rights/author-rights-responsibilities.html" target="_blank" rel="noopener">Author rights & responsibilities (IEEE) ↗</a>
+        <a class="rounded-3xl border p-6 hover:shadow-lg bg-white dark:bg-slate-900" href="https://publicationethics.org/" target="_blank" rel="noopener">Publication ethics (COPE) ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="py-16 bg-slate-50 dark:bg-slate-900/40">
+    <div class="max-w-7xl mx-auto px-4">
+      <h2 class="text-3xl font-extrabold tracking-tight">FAQ</h2>
+      <div class="mt-6 divide-y border rounded-3xl overflow-hidden">
+        <details class="p-5 group">
+          <summary class="font-medium cursor-pointer">How long does peer review take?</summary>
+          <p class="mt-2 text-sm text-slate-600 dark:text-slate-400">Typical decisions within 4–8 weeks depending on field and reviewer availability.</p>
+        </details>
+        <details class="p-5 group">
+          <summary class="font-medium cursor-pointer">Do you provide DOI?</summary>
+          <p class="mt-2 text-sm text-slate-600 dark:text-slate-400">Yes, via Crossref. See <a class="underline" target="_blank" rel="noopener" href="https://www.crossref.org/">Crossref</a>.</p>
+        </details>
+        <details class="p-5 group">
+          <summary class="font-medium cursor-pointer">Are journals indexed?</summary>
+          <p class="mt-2 text-sm text-slate-600 dark:text-slate-400">We follow best‑practices to be indexing‑ready for <a href="https://doaj.org/" class="underline" target="_blank" rel="noopener">DOAJ</a>, <a href="https://www.scopus.com/" class="underline" target="_blank" rel="noopener">Scopus</a>, and others.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- Submit CTA + Form (static, Netlify ready) -->
+  <section id="submit" class="py-16">
+    <div class="max-w-7xl mx-auto px-4 grid md:grid-cols-2 gap-10 items-start">
+      <div>
+        <h2 class="text-3xl font-extrabold tracking-tight">Ready to Submit?</h2>
+        <p class="mt-2 text-slate-600 dark:text-slate-400">Select a service and share basic details. Our editorial team will get back within 2–3 business days.</p>
+        <ul class="mt-6 grid sm:grid-cols-2 gap-3 text-sm">
+          <li class="rounded-2xl bg-slate-100 dark:bg-slate-800 p-3">Journal Publication</li>
+          <li class="rounded-2xl bg-slate-100 dark:bg-slate-800 p-3">Book Publishing</li>
+          <li class="rounded-2xl bg-slate-100 dark:bg-slate-800 p-3">Conferences</li>
+          <li class="rounded-2xl bg-slate-100 dark:bg-slate-800 p-3">Awards</li>
+        </ul>
+        <div class="mt-6 flex gap-3 text-sm">
+          <a href="https://orcid.org/" target="_blank" rel="noopener" class="rounded-xl px-4 py-2 border">Get an ORCID ID ↗</a>
+          <a href="https://authorservices.wiley.com/author-resources/Journal-Authors/licensing-open-access/open-access/apa.html" target="_blank" rel="noopener" class="rounded-xl px-4 py-2 border">Open Access Guide ↗</a>
+        </div>
+      </div>
+      <form name="contact" method="POST" data-netlify="true" class="rounded-3xl border p-6 bg-white dark:bg-slate-900 grid gap-3" onsubmit="event.preventDefault(); alert('Thanks! Form captured (demo). Connect Netlify or EmailJS for production.');">
+        <input type="hidden" name="form-name" value="contact">
+        <div>
+          <label class="text-sm">Full Name</label>
+          <input name="name" class="mt-1 w-full rounded-xl border p-3 focus-ring" placeholder="Your name" required>
+        </div>
+        <div class="grid sm:grid-cols-2 gap-3">
+          <div>
+            <label class="text-sm">Email</label>
+            <input type="email" name="email" class="mt-1 w-full rounded-xl border p-3 focus-ring" placeholder="you@example.com" required>
+          </div>
+          <div>
+            <label class="text-sm">Service</label>
+            <select name="service" class="mt-1 w-full rounded-xl border p-3 focus-ring">
+              <option>Journal Publication</option>
+              <option>Book Publishing</option>
+              <option>Conferences</option>
+              <option>Awards</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label class="text-sm">Message</label>
+          <textarea name="message" class="mt-1 w-full rounded-xl border p-3 focus-ring" rows="4" placeholder="Tell us about your manuscript / conference / award."></textarea>
+        </div>
+        <button type="submit" class="mt-2 rounded-2xl px-5 py-3 bg-slate-900 dark:bg-white dark:text-slate-900 text-white">Send Request</button>
+        <p class="text-xs text-slate-500 dark:text-slate-400">By submitting, you agree to our <a href="#privacy" class="underline">Privacy</a> & <a href="#terms" class="underline">Terms</a>.</p>
+      </form>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="py-16 bg-slate-50 dark:bg-slate-900/40">
+    <div class="max-w-7xl mx-auto px-4 grid lg:grid-cols-2 gap-10">
+      <div>
+        <h2 class="text-3xl font-extrabold tracking-tight">Contact Us</h2>
+        <p class="mt-2 text-slate-600 dark:text-slate-400">We typically respond within 48 working hours.</p>
+        <div class="mt-6 grid sm:grid-cols-2 gap-4">
+          <a href="mailto:support@example.org" class="rounded-2xl border p-4 block"><div class="text-sm text-slate-500">Email</div><div class="font-semibold">support@example.org</div></a>
+          <a href="tel:+919876543210" class="rounded-2xl border p-4 block"><div class="text-sm text-slate-500">Phone</div><div class="font-semibold">+91 98765 43210</div></a>
+          <a href="https://wa.me/919876543210" target="_blank" rel="noopener" class="rounded-2xl border p-4 block"><div class="text-sm text-slate-500">WhatsApp</div><div class="font-semibold">Chat Now</div></a>
+          <div class="rounded-2xl border p-0 overflow-hidden">
+            <iframe title="Map" loading="lazy" class="w-full h-40" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=New%20Delhi&output=embed"></iframe>
+          </div>
+        </div>
+      </div>
+      <div class="rounded-3xl border p-6 bg-white dark:bg-slate-900">
+        <h3 class="font-semibold">Quick Query</h3>
+        <form class="mt-4 grid gap-3" onsubmit="event.preventDefault(); navigator.clipboard.writeText('support@example.org'); alert('Thanks! We copied our support email to your clipboard.');">
+          <input class="w-full rounded-xl border p-3" placeholder="Your Name" required>
+          <input type="email" class="w-full rounded-xl border p-3" placeholder="Email" required>
+          <textarea class="w-full rounded-xl border p-3" rows="4" placeholder="How can we help?"></textarea>
+          <button type="submit" class="rounded-2xl px-5 py-3 bg-indigo-600 text-white">Send</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Policies -->
+  <section id="privacy" class="py-12">
+    <div class="max-w-7xl mx-auto px-4">
+      <h2 class="text-2xl font-bold">Privacy & Terms</h2>
+      <p class="text-sm text-slate-600 dark:text-slate-400">We collect only the data required to operate the service. Cookies are used for basic analytics. You may opt out anytime.</p>
+      <div class="mt-3 text-sm"><a id="terms" href="#" class="underline">Read Terms (sample)</a></div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="border-t">
+    <div class="max-w-7xl mx-auto px-4 py-10 grid md:grid-cols-4 gap-6 text-sm">
+      <div>
+        <div class="flex items-center gap-2 font-extrabold text-lg">
+          <div class="w-8 h-8 rounded-lg bg-gradient-to-tr from-indigo-500 to-sky-400 grid place-items-center text-white">A</div>
+          Aimbell
+        </div>
+        <p class="mt-3 text-slate-600 dark:text-slate-400">Academic publishing platform for journals, books, conferences, and awards.</p>
+      </div>
+      <div>
+        <div class="font-semibold">Resources</div>
+        <ul class="mt-3 space-y-2">
+          <li><a href="https://publicationethics.org/" target="_blank" rel="noopener" class="hover:underline">COPE</a></li>
+          <li><a href="https://www.crossref.org/" target="_blank" rel="noopener" class="hover:underline">Crossref</a></li>
+          <li><a href="https://doaj.org/" target="_blank" rel="noopener" class="hover:underline">DOAJ</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="font-semibold">Company</div>
+        <ul class="mt-3 space-y-2">
+          <li><a href="#privacy" class="hover:underline">Privacy</a></li>
+          <li><a href="#terms" class="hover:underline">Terms</a></li>
+          <li><a href="#contact" class="hover:underline">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="font-semibold">Newsletter</div>
+        <form class="mt-3 flex gap-2" onsubmit="event.preventDefault(); alert('Subscribed (demo). Connect Mailchimp/ConvertKit for production.');">
+          <input type="email" placeholder="you@example.com" class="flex-1 rounded-lg border p-2" required>
+          <button class="rounded-lg px-3 py-2 bg-indigo-600 text-white">Join</button>
+        </form>
+      </div>
+    </div>
+    <div class="text-center text-xs text-slate-500 pb-8">© <span id="year"></span> Aimbell. All rights reserved.</div>
+  </footer>
+
+  <!-- Back to top FAB -->
+  <button id="toTop" class="fixed hidden bottom-6 right-6 rounded-full p-3 shadow-lg border bg-white dark:bg-slate-900" aria-label="Back to top">↑</button>
+
+  <!-- Minimal analytics (placeholder) -->
+  <script>
+    // Cookie consent
+    const ck = localStorage.getItem('aimbell_cookie');
+    const bar = document.getElementById('cookie');
+    if (!ck) bar.classList.remove('hidden');
+    document.getElementById('cookie-accept').onclick = () => { localStorage.setItem('aimbell_cookie','1'); bar.remove(); };
+    document.getElementById('cookie-decline').onclick = () => { bar.remove(); };
+
+    // Mobile menu
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    menuBtn?.addEventListener('click', () => { mobileMenu.classList.toggle('hidden'); });
+
+    // Dark mode toggle
+    const darkToggle = document.getElementById('darkToggle');
+    const applyTheme = () => {
+      const theme = localStorage.getItem('aimbell_theme');
+      if (theme === 'dark') document.documentElement.classList.add('dark');
+      else document.documentElement.classList.remove('dark');
+    };
+    applyTheme();
+    darkToggle?.addEventListener('click', () => {
+      const cur = localStorage.getItem('aimbell_theme');
+      localStorage.setItem('aimbell_theme', cur === 'dark' ? 'light' : 'dark');
+      applyTheme();
+    });
+
+    // Back to top
+    const toTop = document.getElementById('toTop');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 600) toTop.classList.remove('hidden');
+      else toTop.classList.add('hidden');
+    });
+    toTop.addEventListener('click', () => window.scrollTo({top:0, behavior:'smooth'}));
+
+    // Current year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Register a tiny Service Worker for offline shell (demo)
+    if ('serviceWorker' in navigator) {
+      const swCode = `self.addEventListener('install', e=>{e.waitUntil(caches.open('aimbell-v1').then(c=>c.addAll(['./'])))});self.addEventListener('fetch', e=>{e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request)))})`;
+      const blob = new Blob([swCode], {type:'text/javascript'});
+      const swUrl = URL.createObjectURL(blob);
+      navigator.serviceWorker.register(swUrl);
+    }
+  </script>
+</body>
+</html>
